@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduGuide AI Workflow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+    <header>
+        <h1>EduGuide AI RAG Workflow</h1>
+        <p>Upload documents, run a workflow query, and get a source-backed response.</p>
+    </header>
+
+    <section class="panel upload-panel">
+        <h2>Document Management</h2>
+        <input type="file" id="fileInput" accept=".pdf,.txt">
+        <button onclick="uploadDocument()">Upload Document</button>
+        <div id="uploadStatus" class="status"></div>
+        <h3>Uploaded Documents</h3>
+        <div id="documents" class="document-list"></div>
+    </section>
+
+    <section class="panel workflow-panel">
+        <h2>Workflow Query</h2>
+        <label for="workflowType">Workflow type</label>
+        <select id="workflowType">
+            <option>General RAG workflow</option>
+            <option>Compliance audit</option>
+            <option>Research report</option>
+            <option>Customer support answer</option>
+        </select>
+        <textarea id="queryInput" placeholder="Enter your workflow question or instruction"></textarea>
+        <button onclick="sendWorkflow()">Run Workflow</button>
+        <div id="workflowStatus" class="status"></div>
+    </section>
+
+    <section class="panel output-panel">
+        <h2>Response</h2>
+        <div id="response"></div>
+        <div id="sources"></div>
+    </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
